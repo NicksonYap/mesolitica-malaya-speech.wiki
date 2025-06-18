@@ -10,7 +10,7 @@ We recently released continue finetuning Dia-TTS for Malaysian context,
 - Save in proper bitrate for MP3 24k sample rate.
 - Great on podcast quality voice conversion but required clean audio reference to make it better.
 
-## How to start cloning
+## Install library
 
 ```bash
 pip3 install git+https://github.com/mesolitica/dia-fix-compile
