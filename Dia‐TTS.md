@@ -135,3 +135,9 @@ https://github.com/user-attachments/assets/3aea09c2-5822-4808-a295-07e548501b4d
 Second example,
 
 https://github.com/user-attachments/assets/ba2aa373-a298-4d26-afc6-17e29bcd2617
+
+## Finetuning on your dataset
+
+Because these models able to voice conversion any speakers but this is far stable to serve on production.
+
+Source code at https://github.com/mesolitica/malaya-speech/tree/master/session/dia-tts
