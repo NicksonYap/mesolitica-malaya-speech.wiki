@@ -140,4 +140,33 @@ https://github.com/user-attachments/assets/ba2aa373-a298-4d26-afc6-17e29bcd2617
 
 Because these models able to voice conversion any speakers but this is far stable to serve on production.
 
-Source code at https://github.com/mesolitica/malaya-speech/tree/master/session/dia-tts
+But the current released models source code at Source code at https://github.com/mesolitica/malaya-speech/tree/master/session/dia-tts
+
+### Voice Conversion
+
+You want the model able to maintain voice conversion capability but better generation.
+
+#### Mid-training
+
+1. Because Pyannote diarizer is not perfect, you want to continue mid-training using higher confidence speaker similarity, this can be done using speaker embedding such as Titanet Large.
+
+#### Post-training
+
+1. You must use mid-training model to generate synthetic N outputs after that pick the best one using automatic pipeline such as calculating CER and speaker similarity or the best verified manually. So here you have positive and negative outcomes, with that you can start with DPO loss.
+2. You can fix pronunciations by adding extra speakers that speak correctly in SFT, during inference, you can disregard that extra speakers if not important.
+
+### Text-to-Speech
+
+Now you want the model able to generate fixed speakers by using prompt only like `Husein: my name is Husein`, so when the LLM saw `Husein:` in the prefix, the model know the sound output should be sound Husein. Plus when you do TTS, you are no longer required audio reference, the decoder only needs to start with the BOS token.
+
+#### Mid-training
+
+1. You can use voice conversion to generate a lot of synthetic speech dataset on specific speaker, after that make sure the pronunciations are correct using force alignment and verify the pitch is ok. Much better if you able to record using voice actors, but please verify outputs from the voice actors also. After you gather enough dataset (no need that much, I tried 1 hour dataset, the output is already perfect), you can continue SFT without audio references. The dataset should be looks like for input `Husein: Hi my name is Husein` and the output is the audio that speak `Hi my name is Husein`.
+
+#### Post-training
+
+1. You can fix pronunciations by adding extra speakers that speak correctly in SFT, the prompt can be like `speaker1: Hi my name is Husein` and the output is the correct pronunciation for `Hi my name is Husein`. But during inference later, you can just simply stick to `Husein` speaker.
+
+### Full parameter or LoRA?
+
+LoRA is good enough if you are doing post-training.
