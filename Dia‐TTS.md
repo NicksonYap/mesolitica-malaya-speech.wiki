@@ -45,10 +45,93 @@ pip3 install git+https://github.com/mesolitica/dia-fix-compile
 
 This fork is to skip torch compile on encoder side. Most of the time encoder input is dynamic length especially you are doing batch inference and the feed forward on encoder side only happened once.
 
-## How to clone
+## How to voice conversion
+
+**Remember, all these generations are stochastic, you might not get the same output when run locally**.
+
+```python
+# wget https://github.com/mesolitica/malaya-speech/raw/refs/heads/master/speech/speech-instructions/husein-assistant.mp3
+from dia.model import Dia
+model = Dia.from_pretrained("mesolitica/Malaysian-Podcast-Dia-1.6B", compute_dtype="float16")
+clone_from_text = "[S1] Uhm, hello, selamat pagi ye, saya dari customer service, boleh saya bantu you dengan apa apa ke?"
+clone_from_audio = 'husein-assistant.mp3'
+t_ = 'Hello semua orang, saya suka nasi ayam dan nama saya Husein bin Zolkepli.'
+texts = [clone_from_text + '[S1] ' + t_.strip()]
+clone_from_audios = [clone_from_audio]
+output = model.generate(
+    texts, 
+    audio_prompt=clone_from_audios, 
+    use_torch_compile=True, 
+    verbose=True, 
+    max_tokens=2000, 
+    temperature = 1.0, 
+    cfg_scale = 1.0,
+)
+```
+
+https://github.com/user-attachments/assets/cad0470a-d410-46bf-ac85-d2ca30a56b74
 
 ### Context switching
 
+```python
+t_ = 'Hello semua orang, I like chicken chop with rice but I tak suka sangat fish and chip, jadi selalunya I makan ayam gepuk, sedap sangat, try lah.'
+texts = [clone_from_text + '[S1] ' + t_.strip()]
+clone_from_audios = [clone_from_audio]
+
+output = model.generate(
+    texts, 
+    audio_prompt=clone_from_audios, 
+    use_torch_compile=True, 
+    verbose=True, 
+    max_tokens=2000, 
+    temperature = 1.0, 
+    cfg_scale = 1.0,
+)
+```
+
+https://github.com/user-attachments/assets/5540a952-9320-4a5b-bbfc-65f7d7e8413a
+
 ### Filler sound
 
+It should able to inherit the base model capabilities, read more about support filler sounds at https://github.com/nari-labs/dia?tab=readme-ov-file#features
+
+```python
+t_ = 'Hello semua orang, Uhm, I like chicken chop with rice, haha (laughs), (clears throat), but I tak suka sangat fish and chip, jadi selalunya I makan ayam gepuk, sedap sangat, (coughs) (coughs) try lah.'
+texts = [clone_from_text + '[S1] ' + t_.strip()]
+clone_from_audios = [clone_from_audio]
+
+output = model.generate(
+    texts, 
+    audio_prompt=clone_from_audios, 
+    use_torch_compile=True, 
+    verbose=True, 
+    max_tokens=2000, 
+    temperature = 1.0, 
+    cfg_scale = 1.0,
+)
+```
+
+https://github.com/user-attachments/assets/84257056-ad2c-45a9-ac12-a841298a6e31
+
 ### Podcast style
+
+```python
+text = "[S1] Dia is an open weights text to dialogue model, boleh cakap melayu dan bunyi english local. [S2] Yeah betul, boleh buat macam macam. [S1] Wow. cool giler! (laughs) [S2] Try it now on Github or Hugging Face."
+
+output = model.generate(
+    text, 
+    use_torch_compile=True, 
+    verbose=True,
+    max_tokens=2000, 
+    temperature = 1.0, 
+    cfg_scale = 1.0,
+)
+```
+
+First example,
+
+https://github.com/user-attachments/assets/3aea09c2-5822-4808-a295-07e548501b4d
+
+Second example,
+
+https://github.com/user-attachments/assets/ba2aa373-a298-4d26-afc6-17e29bcd2617
