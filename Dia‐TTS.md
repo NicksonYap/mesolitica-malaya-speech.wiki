@@ -170,3 +170,13 @@ Now you want the model able to generate fixed speakers by using prompt only like
 ### Full parameter or LoRA?
 
 LoRA is good enough if you are doing post-training.
+
+### How to add new languages?
+
+Modern Malay (Bahasa Melayu or Bahasa Malaysia) is written using the Latin (Roman) alphabet, just like English. This writing system is called Rumi. Here are some key points:
+
+1. Similarities to English, both use the same 26-letter Latin alphabet: A–Z.
+2. The script is written left to right.
+3. Most letters have similar phonetic values, though pronunciation rules differ.
+
+Because of these, at 0.05 epoch checkpoint full parameter finetuning already able to generate Malay outputs. Dia-TTS did not disclosed the languages been pretrained, if you are training different characters or right to left, probably will take some effort.
