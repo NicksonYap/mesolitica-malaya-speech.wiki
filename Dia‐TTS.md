@@ -1,4 +1,4 @@
-We recently released continue finetuning Dia-TTS for Malaysian context,
+We recently released continue finetuning Dia-TTS for Malaysian context, it should able to zero-shot any Malaysian and Singaporean speakers,
 
 1. https://huggingface.co/mesolitica/Malaysian-Dia-1.6B, trained on entire [Malaysian Emilia](https://huggingface.co/datasets/mesolitica/Malaysian-Emilia), great on diversity but not so much for audio quality and speaker consistency.
 - Diarizer pipeline from Pyannote is not perfect, some of the pseudolabeled speakers contain multiple speakers.
