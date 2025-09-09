@@ -1,0 +1,1 @@
+Most of open source TTS LLM based are decent enough, but once we try to deploy in production like banking that required to say repetitive numbers, these models can break super easy, some of it generate weird pitches.
